@@ -2,7 +2,7 @@
 
 A small Task Manager REST API built with FastAPI, SQLAlchemy and PostgreSQL (SQLite fallback for local development). The project demonstrates data modeling, validation, CRUD endpoints, automatic OpenAPI docs, and container/deploy support.
 
-Base URL (local): http://127.0.0.1:8000/api/v1
+Base URL (local): http://127.0.0.1:8000/docs#/
 
 ## Quick start (local)
 
