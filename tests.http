@@ -1,0 +1,33 @@
+### Create (POST)
+POST http://127.0.0.1:8000/api/v1/tasks
+Content-Type: application/json
+
+{
+  "title": "Write documentation",
+  "description": "Finish README and API guide",
+  "status": "pending",
+  "priority": 1
+}
+
+### List (GET)
+GET http://127.0.0.1:8000/api/v1/tasks
+
+### Get item (GET)
+GET http://127.0.0.1:8000/api/v1/tasks/1
+
+### Get non-existent -> 404
+GET http://127.0.0.1:8000/api/v1/tasks/999999
+
+### Update (PUT)
+PUT http://127.0.0.1:8000/api/v1/tasks/1
+Content-Type: application/json
+
+{
+  "title": "Updated Title",
+  "description": "Updated description",
+  "status": "completed",
+  "priority": 3
+}
+
+### Delete (DELETE)
+DELETE http://127.0.0.1:8000/api/v1/tasks/1

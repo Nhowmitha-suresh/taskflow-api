@@ -1,0 +1,34 @@
+# docker-compose.yml
+version: "3.8"
+
+services:
+  db:
+    image: postgres:14
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: taskdb
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - db
+    environment:
+      # service hostname 'db' is resolvable within docker-compose network
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/taskdb
+      PORT: 8000
+    volumes:
+      - .:/app               # mount project for live development (optional)
+    ports:
+      - "8000:8000"
+    command: ./entrypoint.sh
+
+volumes:
+  db_data:

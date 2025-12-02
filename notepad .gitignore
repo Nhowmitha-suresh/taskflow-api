@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+
+# SQLite database
+dev.db
+
+# Alembic
+migrations/versions/*.pyc
+
+# VS Code
+.vscode/
+
+# Cache
+*.log
